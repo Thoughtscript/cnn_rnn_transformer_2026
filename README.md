@@ -1,4 +1,4 @@
-# RNN, (LSTM,) CNN, and Transformer lab
+# cnn_rnn_transformer_2026
 
 > *AI generated this small example using [supervised_learning_2026](https://github.com/Thoughtscript/supervised_learning_2026) as a baseline guide.*
 
