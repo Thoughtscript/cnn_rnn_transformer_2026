@@ -1,0 +1,23 @@
+x-lab: &lab
+  build: .
+  volumes:
+    - .:/lab
+
+services:
+  data:
+    <<: *lab
+    command: python common/generate_data.py
+  train:
+    <<: *lab
+    command: python train_all.py
+    depends_on:
+      data: { condition: service_completed_successfully }
+  concepts:
+    <<: *lab
+    command: python concepts/run_all.py
+    depends_on:
+      train: { condition: service_completed_successfully }
+  shell:
+    <<: *lab
+    command: bash
+    profiles: ["tools"]
